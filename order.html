@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>木刻套色的分油墨订件</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>木刻套色的分油墨订件</h1>
+  <span class="sub" id="orderTitle"></span>
+  <span style="flex:1"></span>
+  <span class="tag" id="stageTag"></span>
+  <span class="muted">版画师 <b id="operatorName"></b></span>
+</header>
+<main>
+  <section class="panel">
+    <h2>剖面遮罩刻版（点击格切换刻除/留版）</h2>
+    <div class="row">
+      <label>版
+        <select id="plateSel">
+          <option value="light">浅色版（朱砂）</option>
+          <option value="key">主版（黑墨）</option>
+        </select>
+      </label>
+      <span class="muted">留版上墨，刻除不沾墨；每一刀都记入刀痕。</span>
+    </div>
+    <div id="editor" class="grid-editor"></div>
+    <div class="legend row" style="margin-top:8px">
+      <span><i class="swatch" style="background:#d24a30"></i>浅版留版</span>
+      <span><i class="swatch" style="background:#12100f"></i>主版留版</span>
+      <span><i class="swatch" style="background:#12100f;outline:1px dashed #d24a30;outline-offset:-2px"></i>叠印黑边</span>
+      <span><i class="swatch" style="background:#f5f0e6"></i>刻除</span>
+    </div>
+    <h2 style="margin-top:16px">当前印样（含两类黑边来源标注）</h2>
+    <div class="row">
+      <canvas id="proofCanvas" class="proof-canvas" width="128" height="128"></canvas>
+      <div id="originInfo" class="muted" style="font-size:12px"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>1 · 最后一次试印（易洇纸仅余一张）</h2>
+    <div class="row">
+      <button id="trialDeep">试深色：保套准（漏检浅色吸收）</button>
+      <button id="trialLight" class="secondary">试浅色：查吸收（放弃套准确认）</button>
+    </div>
+    <div id="trialInfo" class="muted"></div>
+
+    <h2 style="margin-top:14px">2 · 委托标准</h2>
+    <div class="row">
+      <label><input type="radio" name="commission" value="far_legibility"> 远看识字</label>
+      <label><input type="radio" name="commission" value="cut_marks"> 近看保留刻刀痕</label>
+    </div>
+
+    <h2 style="margin-top:14px">3 · 亲自套版 · 加墨 · 揭纸</h2>
+    <div class="row">
+      <label>主版偏移 dx <input id="dx" type="number" value="0" style="width:64px"></label>
+      <label>dy <input id="dy" type="number" value="0" style="width:64px"></label>
+      <button id="btnRegister">套版</button>
+      <button id="btnInk" class="secondary">加墨</button>
+      <button id="btnPull">揭纸（用新印样）</button>
+    </div>
+    <div id="paperInfo" class="muted"></div>
+
+    <h2 style="margin-top:14px">4 · 盲读验收（目标距离）</h2>
+    <div class="row">
+      <canvas id="farCanvas" class="far-view" width="48" height="48"></canvas>
+      <div>
+        <button id="btnBlind">从目标距离盲读并对齐刀痕</button>
+        <div id="blindInfo" class="muted" style="margin-top:8px"></div>
+      </div>
+    </div>
+
+    <h2 style="margin-top:14px">5 · 结算</h2>
+    <button id="btnSettle">结算订件</button>
+    <div id="billBox"></div>
+  </section>
+
+  <section class="panel">
+    <h2>轮廓分色图证据（可替换现场证据）</h2>
+    <div class="row">
+      <button id="btnSeal" class="secondary">封版固化证据</button>
+      <button id="btnTamper" class="danger">偷换主版 (6,6) 证据</button>
+      <button id="btnVerify">从技术插图视窗检验</button>
+    </div>
+    <div id="evidenceInfo" class="muted"></div>
+
+    <h2 style="margin-top:14px">换人交接（故意推迟）</h2>
+    <div class="row">
+      <label>接手人
+        <select id="handoffTo">
+          <option value="printmaker-a">printmaker-a</option>
+          <option value="printmaker-b">printmaker-b</option>
+        </select>
+      </label>
+      <label>推迟 tick <input id="delayTicks" type="number" min="0" value="5" style="width:70px"></label>
+      <button id="btnHandoff" class="secondary">推迟后交接</button>
+    </div>
+    <div id="handoffInfo" class="muted"></div>
+
+    <h2 style="margin-top:14px">审计链</h2>
+    <div id="auditLog" class="audit-log"></div>
+  </section>
+</main>
+<div id="toast"></div>
+<script type="module" src="order.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>技术插图视窗 · 木刻套色工坊</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>技术插图视窗</h1>
+  <span class="sub">木刻套色工坊 · 从这里另开「木刻套色的分油墨订件」</span>
+  <span style="flex:1"></span>
+  <label class="muted">当前版画师
+    <select id="operator"></select>
+  </label>
+</header>
+<main>
+  <section class="panel">
+    <h2>剖面遮罩（横截面留版段）</h2>
+    <div class="row">
+      <label>剖面行 <input type="number" id="sectionRow" min="0" max="15" value="0" style="width:70px"></label>
+      <button id="drawSection" class="secondary">重绘剖面图</button>
+    </div>
+    <svg id="sectionSvg" class="section"></svg>
+    <div class="legend row">
+      <span><i class="swatch" style="background:#d24a30"></i>浅色版留版</span>
+      <span><i class="swatch" style="background:#12100f"></i>主版留版</span>
+      <span><i class="swatch" style="background:#f5f0e6"></i>刻除槽</span>
+    </div>
+    <h2 style="margin-top:18px">活动海报预览（翻版：两处黑在屏幕上无异）</h2>
+    <div class="row">
+      <canvas id="previewCanvas" class="proof-canvas" width="128" height="128"></canvas>
+      <div>
+        <div id="blackVerdict" class="muted"></div>
+        <div class="row" style="margin-top:8px">
+          <button id="togglePoster" class="secondary">暂停/播放压印动画</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>分油墨订件</h2>
+    <div class="row">
+      <button id="newOrder">新建订件并另开窗口</button>
+      <button id="openSelected" class="secondary">打开选中订件</button>
+    </div>
+    <table>
+      <thead><tr><th>订件</th><th>阶段</th><th>版画师</th><th>委托</th><th>证据</th></tr></thead>
+      <tbody id="orderRows"></tbody>
+    </table>
+
+    <h2 style="margin-top:18px">现场证据检验（技术插图视窗）</h2>
+    <div id="evidenceBox" class="muted">选中订件后检验轮廓分色图是否被偷换。</div>
+
+    <h2 style="margin-top:18px">开始前约束 · 可编辑样本</h2>
+    <div id="templateBox"></div>
+  </section>
+</main>
+<div id="toast"></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
